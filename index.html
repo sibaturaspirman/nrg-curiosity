@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+  <title>Golden Snapshot</title>
+  <link rel="preload" href="assets/fonts/IQOSSans-Bold.otf" as="font" type="font/otf" crossorigin>
+  <link rel="preload" href="assets/fonts/IQOSSans-Regular.otf" as="font" type="font/otf" crossorigin>
+  <link rel="stylesheet" href="style.css?v=20">
+</head>
+<body>
+  <div id="stage">
+    <!-- Shared background (Golden Snapshot KV): gradient + two swaying leaves with rim twinkles, mountain, light sweeps -->
+    <div class="bg-anim" aria-hidden="true">
+      <img class="bg" src="assets/img/bg_gradient.png" alt="">
+      <div class="leaf leaf-top">
+        <img src="assets/img/leaf_top.png" alt="">
+        <i class="glint" style="left:190px;top:245px"></i>
+      </div>
+      <div class="leaf leaf-bottom">
+        <img src="assets/img/leaf_bottom.png" alt="">
+        <i class="glint" style="left:1021px;top:352px"></i>
+      </div>
+    </div>
+    <img class="mountain" src="assets/img/mountain.png" alt="">
+    <div class="sweeps" aria-hidden="true"><i class="sweep"></i></div>
+    <div id="sparkles"></div>
+
+    <!-- 01 Welcome (tap empty space 3x within 1.5 s: hidden settings) -->
+    <section class="screen" id="welcome">
+      <img class="title" src="assets/img/title_golden_snapshot.png" alt="Golden Snapshot" style="left:233px;top:320px;width:614px;height:197px">
+      <p class="text" style="left:90px;width:900px;top:700px;font-size:40px">CAPTURE YOUR GOLDEN MOMENT</p>
+      <p class="text d2" style="left:190px;width:700px;top:800px">We ask you not to share on social media channel any posts or hashtags related to our brands, products, event, and other promotion or campaign.</p>
+      <button class="btn" data-go="consent">LET'S BEGIN</button>
+    </section>
+
+    <!-- 02 Consent -->
+    <section class="screen" id="consent">
+      <img class="title" src="assets/img/title_journey.png?v=2" alt="Your journey starts here" style="left:170px;top:310px;width:740px;height:174px">
+      <p class="text d2" style="left:170px;width:740px;top:520px">Before You Continue...<br>By tapping OK, you agree that your photo may be captured and used as part of the Photo NRG experience, and may be displayed on event screens and selected promotional materials for IQOS, BONDS, and ZYN.<br><br>Dengan mengetuk OK, Anda setuju bahwa foto Anda dapat diambil dan digunakan sebagai bagian dari pengalaman Photo NRG, serta dapat ditampilkan di layar acara dan materi promosi tertentu untuk IQOS, BONDS, dan ZYN.</p>
+      <button class="btn" data-go="ready">OK</button>
+    </section>
+
+    <!-- 03 Ready -->
+    <section class="screen" id="ready">
+      <img class="title" src="assets/img/title_ready_for_your_closeup.png?v=2" alt="Ready for your close-up?" style="left:124px;top:310px;width:831px;height:174px">
+      <p class="text bold" style="left:140px;width:800px;top:760px;font-size:40px">GET INTO POSITION.</p>
+      <p class="text d2" style="left:190px;width:700px;top:850px">Find your favorite pose and get ready to capture your golden moment.</p>
+      <button class="btn" data-go="capture">I'M READY</button>
+    </section>
+
+    <!-- 04 Capture: loading -> live -> countdown -> flash -> capturing -->
+    <section class="screen" id="capture">
+      <img class="title" src="assets/img/title_strike_a_pose.png?v=2" alt="Strike a pose!" style="left:173px;top:310px;width:734px;height:89px">
+      <div class="viewfinder" id="viewfinder" data-state="loading">
+        <img class="feed" id="feed-img" alt="">
+        <video class="feed" id="feed-video" playsinline muted></video>
+        <i class="corner tl"></i><i class="corner tr"></i><i class="corner bl"></i><i class="corner br"></i>
+        <div class="vf-loading">
+          <div class="spinner"><i></i></div>
+          <p>PREPARING CAMERA<span class="dots"></span></p>
+          <div class="bar"><i id="load-bar"></i></div>
+        </div>
+        <span class="count" id="count"></span>
+        <div class="flash"></div>
+      </div>
+      <p class="text bold caption" style="left:140px;width:800px;top:1420px;font-size:44px;line-height:58px">CAPTURING YOUR<br>GOLDEN MOMENT<span class="dots"></span></p>
+    </section>
+
+    <!-- 05 Result: the photo alone, same place and size as the camera box -->
+    <section class="screen" id="result">
+      <img class="title" src="assets/img/title_your_golden_journal.png?v=2" alt="Your golden Curiosity Journal" style="left:45px;top:310px;width:990px;height:174px">
+      <div class="photo-card" style="left:236px;top:540px;width:608px;height:782px"><img id="result-photo" alt="Your photo"></div>
+      <p class="text d2" style="left:150px;width:780px;top:1362px">A golden memory, made yours.<br>Your photo and details, together in one keepsake.</p>
+      <button class="btn" id="print-btn">PRINT</button>
+    </section>
+
+    <!-- 06 QR -->
+    <section class="screen" id="qr">
+      <img class="title" src="assets/img/title_snapshot_is_ready.png?v=2" alt="Your golden snapshot is ready" style="left:58px;top:310px;width:964px;height:174px">
+      <div class="qr-card" style="left:307px;top:657px;width:466px;height:464px"><img src="assets/img/qr_placeholder.png" alt="QR code"><i class="scan"></i></div>
+      <p class="text d2" style="left:160px;width:760px;top:1180px">SCAN TO KEEP THE NIGHT<br>Scan the QR code to download your Golden Snapshot and relive the refreshing moments of Japan Night.</p>
+      <p class="text qr-timer d2" id="qr-timer" style="left:140px;width:800px;top:1447px">Back to home in <b id="qr-sec">30</b>s</p>
+      <button class="btn" data-go="welcome">FINISH</button>
+    </section>
+
+    <!-- Hidden settings: PIN gate, then the panel. Opened by 3 taps on empty space on Welcome. -->
+    <div class="overlay" id="pin" hidden>
+      <div class="panel pin-panel">
+        <h2>SETTINGS</h2>
+        <p class="note">Enter PIN</p>
+        <div class="pin-dots" id="pin-dots"><i></i><i></i><i></i><i></i></div>
+        <div class="pinpad" id="pinpad"></div>
+        <button class="sbtn ghost" data-close="pin">CANCEL</button>
+      </div>
+    </div>
+    <div class="overlay" id="settings" hidden>
+      <div class="panel set-panel">
+        <h2>SETTINGS</h2>
+        <div class="set-row"><span>Print photos <small>4 or 8 on one 4R sheet (3.5 × 4.5 cm each)</small></span><div class="stepper" data-key="printPhotos" data-min="4" data-max="8" data-step="4"></div></div>
+        <div class="set-row"><span>Countdown <small>seconds</small></span><div class="stepper" data-key="countdownFrom" data-min="1" data-max="10"></div></div>
+        <div class="set-row"><span>Idle back to home <small>seconds</small></span><div class="stepper" data-key="idleResetSec" data-min="15" data-max="300" data-step="15"></div></div>
+        <div class="set-row"><span>QR screen timer <small>seconds</small></span><div class="stepper" data-key="qrTimeoutSec" data-min="10" data-max="120" data-step="5"></div></div>
+        <div class="set-row"><span>Sound volume <small>0 = mute</small></span><div class="stepper" data-key="volumePct" data-min="0" data-max="100" data-step="10"></div></div>
+        <div class="set-row"><span>PIN <small>4 digits</small></span><div class="field small pin-field" id="pin-field"><span class="val"></span><i class="caret"></i><span class="hint">CHANGE PIN</span></div></div>
+        <div class="set-actions">
+          <button class="sbtn ghost" id="test-print">TEST PRINT</button>
+          <button class="sbtn ghost" id="reset-settings">DEFAULTS</button>
+          <button class="sbtn" data-close="settings">SAVE &amp; CLOSE</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Esc: print calibration (width + photo count) -->
+    <div class="overlay" id="print-width" hidden>
+      <div class="panel pin-panel" style="width:780px">
+        <h2>PRINT</h2>
+        <div class="set-row"><span>Photos <small>per 4R sheet</small></span><div class="stepper" data-key="printPhotos" data-min="4" data-max="8" data-step="4"></div></div>
+        <div class="set-row" style="border:0"><span>Width <small>% scale on the sheet</small></span><div class="stepper" data-key="printWidthPct" data-min="80" data-max="120" data-step="1"></div></div>
+        <div class="set-actions" style="justify-content:center;margin-top:50px">
+          <button class="sbtn ghost" id="test-print-width">TEST PRINT</button>
+          <button class="sbtn" data-close="print-width">SAVE &amp; CLOSE</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Shared on-screen keyboard (settings PIN); full width, slides up from the bottom -->
+    <div class="keyboard" id="keyboard"></div>
+
+    <div id="ripples"></div>
+  </div>
+
+  <script src="app.js?v=26"></script>
+</body>
+</html>
